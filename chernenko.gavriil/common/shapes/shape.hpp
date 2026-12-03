@@ -9,6 +9,7 @@ namespace chernenko
   {
   public:
     virtual ~Shape() = default;
+    virtual Shape* clone() const noexcept = 0;
     virtual double getArea() const noexcept = 0;
     virtual rectangle_t getFrameRect() const noexcept = 0;
     virtual Shape& move(point_t to) noexcept = 0;

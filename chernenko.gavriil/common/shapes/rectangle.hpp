@@ -11,6 +11,7 @@ namespace chernenko
   public:
     Rectangle(double w, double h, point_t p);
 
+    Rectangle* clone() const noexcept override;
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const noexcept override;
     Rectangle& move(point_t to) noexcept override;
