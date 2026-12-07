@@ -69,7 +69,7 @@ void chernenko::Composite::extendCapacity()
 
 chernenko::Shape** chernenko::Composite::moveData(std::size_t target_cap)
 {
-  Shape** res = allocateData(target_cap);
+  Shape** const res = allocateData(target_cap);
   for (std::size_t i = 0; i < size_; i++)
   {
     res[i] = data_[i];
@@ -80,7 +80,7 @@ chernenko::Shape** chernenko::Composite::moveData(std::size_t target_cap)
 chernenko::Shape** chernenko::Composite::copyData(
     const Shape* const* from, std::size_t from_size, std::size_t target_cap)
 {
-  Shape** res = allocateData(target_cap);
+  Shape** const res = allocateData(target_cap);
   for (std::size_t i = 0; i < from_size; i++)
   {
     try
@@ -144,7 +144,7 @@ chernenko::Composite::~Composite()
 
 chernenko::Composite& chernenko::Composite::operator=(const Composite& other)
 {
-  Shape** tmp_data = copyData(other.data_, other.size_, other.capacity_);
+  Shape** const tmp_data = copyData(other.data_, other.size_, other.capacity_);
   deleteData();
   delete[] data_;
   data_ = tmp_data;
@@ -196,7 +196,7 @@ chernenko::Composite& chernenko::Composite::add(const Shape& shape, std::size_t 
   {
     extendCapacity();
   }
-  Shape* tmp_shape = shape.clone();
+  Shape* const tmp_shape = shape.clone();
   shiftDataForward(index);
   data_[index] = tmp_shape;
   return *this;
@@ -315,7 +315,7 @@ void chernenko::Composite::reserve(std::size_t cap)
   {
     throw std::invalid_argument("New capacity less then old");
   }
-  Shape** tmp_data = moveData(cap);
+  Shape** const tmp_data = moveData(cap);
   delete[] data_;
   capacity_ = cap;
   data_ = tmp_data;
