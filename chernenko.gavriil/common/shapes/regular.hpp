@@ -13,6 +13,7 @@ namespace chernenko
   public:
     Regular(unsigned angles, double lenght, point_t center);
 
+    Regular* clone() const override;
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const noexcept override;
     Regular& move(point_t to) noexcept override;

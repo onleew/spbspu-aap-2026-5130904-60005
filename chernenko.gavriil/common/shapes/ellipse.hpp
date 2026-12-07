@@ -11,6 +11,7 @@ namespace chernenko
   public:
     Ellipse(double x_rad, double y_rad, point_t center);
 
+    Ellipse* clone() const override;
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const noexcept override;
     Ellipse& move(point_t to) noexcept override;
