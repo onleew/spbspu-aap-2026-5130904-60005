@@ -14,11 +14,6 @@ chernenko::Regular::Regular(unsigned angles, double lenght, point_t center):
   }
 }
 
-chernenko::Regular* chernenko::Regular::clone() const
-{
-  return new Regular(angles_, length_, pos_);
-}
-
 double chernenko::Regular::getArea() const noexcept
 {
   return (static_cast< double >(angles_) * length_ * length_) / (4 * std::tan(pi / static_cast< double >(angles_)));

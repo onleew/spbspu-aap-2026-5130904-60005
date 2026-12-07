@@ -11,11 +11,6 @@ chernenko::Rectangle::Rectangle(double w, double h, point_t p):
   }
 }
 
-chernenko::Rectangle* chernenko::Rectangle::clone() const
-{
-  return new Rectangle(content_.width, content_.height, content_.pos);
-}
-
 double chernenko::Rectangle::getArea() const noexcept
 {
   return content_.width * content_.height;
