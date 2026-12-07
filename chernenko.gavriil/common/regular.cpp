@@ -14,7 +14,7 @@ chernenko::Regular::Regular(unsigned angles, double lenght, point_t center):
   }
 }
 
-chernenko::Regular* chernenko::Regular::clone() const noexcept
+chernenko::Regular* chernenko::Regular::clone() const
 {
   return new Regular(angles_, length_, pos_);
 }

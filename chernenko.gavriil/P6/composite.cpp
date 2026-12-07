@@ -57,14 +57,14 @@ void chernenko::Composite::extendCapacity()
   {
     tmp_cap = capacity_v;
   }
-  Shape** new_data = allocateData(tmp_cap);
-  capacity_ = tmp_cap;
+  Shape** const new_data = allocateData(tmp_cap);
   for (std::size_t i = 0; i < size_; i++)
   {
     new_data[i] = data_[i];
   }
   delete[] data_;
   data_ = new_data;
+  capacity_ = tmp_cap;
 }
 
 chernenko::Shape** chernenko::Composite::moveData(std::size_t target_cap)

@@ -13,7 +13,7 @@ chernenko::Ellipse::Ellipse(double x_rad, double y_rad, point_t center):
   }
 }
 
-chernenko::Ellipse* chernenko::Ellipse::clone() const noexcept
+chernenko::Ellipse* chernenko::Ellipse::clone() const
 {
   return new Ellipse(x_radius_, y_radius_, pos_);
 }
